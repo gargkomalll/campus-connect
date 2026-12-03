@@ -2,14 +2,24 @@
 
 ![CI](https://github.com/gargkomalll/campus-connect/actions/workflows/ci.yml/badge.svg)
 
-React frontend for the CampusConnect event application.
+A full-stack campus event discovery and recommendation web application built with React, featuring real-time event browsing and ML-powered predictions.
 
-## Local development
+## Live Deployment
 
-```bash
-npm ci
-npm run dev
-```
+- **Web App:** [https://campus-connect-nu-navy.vercel.app](https://campus-connect-nu-navy.vercel.app)
+- **Backend API:** [https://campus-connect-api-88vj.onrender.com](https://campus-connect-api-88vj.onrender.com)
+- **ML Prediction Service:** [https://ml-service-o4c3.onrender.com/docs](https://ml-service-o4c3.onrender.com/docs)
+
+> **Note:** Backend and ML services are hosted on Render's free tier; the initial request after inactivity may take up to 60 seconds to spin up.
+
+## Local Development
+
+1. Install dependencies:
+   ```bash
+   npm ci
+   npm run dev
+   ```
+
 
 ## Docker
 
