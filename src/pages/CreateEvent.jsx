@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,36 +13,44 @@ const emptyForm = {
 
 export default function CreateEvent() {
   const [form, setForm] = useState(emptyForm);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
   const navigate = useNavigate();
 
-  // Handle input changes
   function handleChange(e) {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+    if (fieldErrors[name]) {
+      setFieldErrors({ ...fieldErrors, [name]: '' });
+    }
   }
 
-  // Handle form submission
+  function validateFields() {
+    const errors = {};
+    if (!form.title.trim()) errors.title = 'Title is required';
+    if (!form.club.trim()) errors.club = 'Club is required';
+    if (!form.date) errors.date = 'Date is required';
+    if (!form.seats || Number(form.seats) <= 0 || !Number.isInteger(Number(form.seats))) {
+      errors.seats = 'Seats must be a whole number greater than 0';
+    }
+    return errors;
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
-
-    if (
-      !form.title.trim() ||
-      !form.club.trim() ||
-      !form.date ||
-      Number(form.seats) <= 0
-    ) {
-      setError('Please fill all fields. Seats must be more than 0.');
+    const errors = validateFields();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setError('');
       return;
     }
 
     try {
       setSaving(true);
       setError('');
+      setFieldErrors({});
 
       await createEvent({
         ...form,
@@ -70,6 +77,7 @@ export default function CreateEvent() {
             value={form.title}
             onChange={handleChange}
           />
+          {fieldErrors.title && <span role="alert" className="error">{fieldErrors.title}</span>}
         </label>
 
         <label>
@@ -79,6 +87,7 @@ export default function CreateEvent() {
             value={form.club}
             onChange={handleChange}
           />
+          {fieldErrors.club && <span role="alert" className="error">{fieldErrors.club}</span>}
         </label>
 
         <label>
@@ -102,6 +111,7 @@ export default function CreateEvent() {
             value={form.date}
             onChange={handleChange}
           />
+          {fieldErrors.date && <span role="alert" className="error">{fieldErrors.date}</span>}
         </label>
 
         <label>
@@ -113,6 +123,7 @@ export default function CreateEvent() {
             value={form.seats}
             onChange={handleChange}
           />
+          {fieldErrors.seats && <span role="alert" className="error">{fieldErrors.seats}</span>}
         </label>
 
         {error && (

@@ -14,6 +14,7 @@ export default function Home() {
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
+  const [sortByDate, setSortByDate] = useState(false);
 
   async function loadData() {
     try {
@@ -51,11 +52,13 @@ export default function Home() {
     }
   }
 
-  const filtered = events.filter(
-    (e) =>
-      e.title.toLowerCase().includes(search.toLowerCase()) &&
-      (category === 'All' || e.category === category)
-  );
+  const filtered = events
+    .filter(
+      (e) =>
+        e.title.toLowerCase().includes(search.toLowerCase()) &&
+        (category === 'All' || e.category === category)
+    )
+    .sort((a, b) => (sortByDate ? a.date.localeCompare(b.date) : 0));
 
   if (loading) {
     return <main className='container'><p>Loading events...</p></main>;
@@ -97,6 +100,12 @@ export default function Home() {
               {c}
             </button>
           ))}
+          <button
+            className={sortByDate ? 'chip active' : 'chip'}
+            onClick={() => setSortByDate((prev) => !prev)}
+          >
+            Sort by date
+          </button>
         </div>
       </section>
 
